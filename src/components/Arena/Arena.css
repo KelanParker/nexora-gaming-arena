@@ -1,0 +1,319 @@
+.arena {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  overflow: hidden;
+}
+
+/* Ambient light, mirrored from Experiences so the sections alternate */
+.arena::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40% 45% at 85% 35%, rgb(139 44 245 / 0.14), transparent 70%),
+    radial-gradient(35% 40% at 5% 80%, rgb(210 77 255 / 0.08), transparent 70%);
+}
+
+.arena__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+/* Copy: smaller cap than Experiences so the heading holds two lines in the narrower column */
+.arena__title {
+  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem);
+}
+
+.arena__lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Equipment stats: venue total on top, confirmed counts below */
+.arena__stats {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(80% 120% at 0% 0%, rgb(139 44 245 / 0.16), transparent 60%),
+    linear-gradient(180deg, rgb(24 11 52 / 0.6), rgb(10 5 22 / 0.8));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.arena__total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.arena__total-value,
+.arena__item-value {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-stretch: 120%;
+  font-weight: 800;
+  letter-spacing: 0;
+  padding-right: 0.1em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.arena__total-value {
+  font-size: clamp(2.4rem, 1.8rem + 1.6vw, 3rem);
+  line-height: 1;
+  background-image: var(--grad-violet);
+}
+
+.arena__equipment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena__item {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.3rem;
+  padding: 1.1rem 1.1rem 1.25rem 1.4rem;
+}
+
+.arena__item + .arena__item {
+  border-left: 1px solid var(--line);
+}
+
+/* An item without a count (VR) gets its own full-width row: icon left, name and headsets beside it */
+.arena__item--wide {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.15rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.arena__item.arena__item--wide {
+  border-left: 0;
+}
+
+.arena__item--wide .arena__item-icon {
+  grid-row: span 2;
+  margin-bottom: 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.arena__item-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgb(40 18 82 / 0.5);
+  color: var(--violet-300);
+  transition:
+    border-color 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+
+.arena__item-value {
+  font-size: 2rem;
+  line-height: 1;
+  background-image: var(--grad-chrome);
+}
+
+.arena__item-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.arena__item-detail {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--violet-300);
+}
+
+.arena__actions {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* Media: featured shot with a three-tile strip underneath */
+.arena__media {
+  display: grid;
+  gap: clamp(0.75rem, 1.2vw, 1rem);
+}
+
+.arena__featured,
+.arena__tile figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #0a0516;
+  transition:
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.arena__featured {
+  aspect-ratio: 16 / 9;
+}
+
+.arena__featured::after,
+.arena__tile figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Gentle vignette so the frame reads as one piece with the page */
+.arena__featured::after {
+  background:
+    linear-gradient(0deg, rgb(7 5 15 / 0.45) 0%, rgb(7 5 15 / 0) 35%),
+    radial-gradient(120% 100% at 50% 50%, transparent 60%, rgb(7 5 15 / 0.35) 100%);
+}
+
+/* Darker base on tiles for the caption */
+.arena__tile figure::after {
+  background: linear-gradient(0deg, rgb(7 5 15 / 0.9) 0%, rgb(7 5 15 / 0.2) 45%, rgb(7 5 15 / 0) 70%);
+}
+
+.arena__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, center);
+  transition: transform 0.9s var(--ease-out);
+}
+
+.arena__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.2vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena__tile figure {
+  aspect-ratio: 4 / 3;
+}
+
+.arena__caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 0.75rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+@media (hover: hover) {
+  .arena__featured:hover,
+  .arena__tile figure:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 24px 50px -30px rgb(139 44 245 / 0.8);
+  }
+
+  .arena__featured:hover .arena__img,
+  .arena__tile figure:hover .arena__img {
+    transform: scale(1.05);
+  }
+
+  .arena__item:hover .arena__item-icon {
+    border-color: var(--violet-300);
+    box-shadow: 0 0 18px -6px rgb(166 61 255 / 0.8);
+    color: #fff;
+  }
+}
+
+/* Tablet: stack copy above media */
+@media (max-width: 1099px) {
+  .arena__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arena__lead {
+    max-width: 40rem;
+  }
+
+  .arena__stats {
+    max-width: 40rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 559px) {
+  /* Each count becomes a row: icon, number, label */
+  .arena__equipment {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arena__item {
+    grid-template-columns: auto 2.25rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.9rem;
+    padding: 0.85rem 1.1rem;
+  }
+
+  .arena__item + .arena__item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .arena__item-icon {
+    margin-bottom: 0;
+  }
+
+  .arena__item--wide {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .arena__actions .btn {
+    width: 100%;
+  }
+
+  /* First tile runs full width, the other two share a row: no orphan, no tiny tiles */
+  .arena__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arena__tile:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .arena__tile:first-child figure {
+    aspect-ratio: 16 / 9;
+  }
+
+  .arena__featured {
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -1,0 +1,273 @@
+.experiences {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  overflow: hidden;
+}
+
+/* Soft continuation of the hero lighting */
+.experiences::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(45% 40% at 10% 30%, rgb(139 44 245 / 0.12), transparent 70%),
+    radial-gradient(40% 40% at 92% 70%, rgb(210 77 255 / 0.1), transparent 70%),
+    radial-gradient(30% 25% at 85% 5%, rgb(58 214 255 / 0.05), transparent 70%);
+}
+
+/* Header */
+.experiences__header {
+  display: grid;
+  justify-items: center;
+  max-width: 64rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.experiences__lead {
+  margin-top: 1.25rem;
+  max-width: 38rem;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Grid */
+.xp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-grid__item {
+  display: flex;
+}
+
+/* Card: the photo fills the card; text sits on a dark gradient at the bottom. */
+.xp-card {
+  --a1: var(--violet-500);
+  --a2: var(--cyan);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #0a0516;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 20px 40px -32px rgb(0 0 0 / 0.9);
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.xp-card[data-accent='pc'] {
+  --a1: var(--violet-400);
+  --a2: var(--cyan);
+}
+
+.xp-card[data-accent='racing'] {
+  --a1: var(--magenta);
+  --a2: var(--violet-500);
+}
+
+.xp-card[data-accent='vr'] {
+  --a1: #6d4dff;
+  --a2: var(--violet-300);
+}
+
+/* Thin lit edge along the top, brightening on hover */
+.xp-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--a1) 80%, #fff), transparent);
+  opacity: 0.45;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.xp-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* Readability: dark at the bottom for the text, light vignette at the top for the icon */
+.xp-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgb(7 5 15 / 0.97) 0%, rgb(7 5 15 / 0.88) 24%, rgb(7 5 15 / 0.45) 50%, rgb(7 5 15 / 0) 72%),
+    linear-gradient(180deg, rgb(7 5 15 / 0.45) 0%, rgb(7 5 15 / 0) 22%),
+    radial-gradient(90% 50% at 50% 100%, color-mix(in srgb, var(--a1) 22%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.xp-card__visual {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, center);
+  transition: transform 0.9s var(--ease-out);
+}
+
+/* Fallback art when a card has no photo */
+.xp-card__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(55% 45% at 50% 40%, color-mix(in srgb, var(--a1) 42%, transparent), transparent 72%),
+    linear-gradient(180deg, #110726 0%, #08050f 100%);
+}
+
+.xp-card__art-icon {
+  width: 42%;
+  height: auto;
+  margin-bottom: 30%;
+  color: #e9dcff;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--a1) 80%, transparent));
+}
+
+/* Glass icon badge */
+.xp-card__icon {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(190 112 255 / 0.5);
+  border-radius: 50%;
+  background: rgb(10 5 22 / 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e3c9ff;
+}
+
+.xp-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.4rem;
+}
+
+.xp-card__title {
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+  line-height: 1.12;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.6);
+}
+
+.xp-card__title-main {
+  font-weight: 800;
+}
+
+.xp-card__spec {
+  align-self: flex-start;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(139 44 245 / 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #eedcff;
+}
+
+.xp-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.xp-card__text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #cfc3e8;
+}
+
+.xp-card__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(190 112 255 / 0.5);
+  border-radius: 50%;
+  background: rgb(10 5 22 / 0.45);
+  color: #e3c9ff;
+  transition:
+    transform 0.4s var(--ease-out),
+    background-color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+/* Hover only where a pointer can hover, so taps on touch screens don't leave cards stuck "lifted" */
+@media (hover: hover) {
+  .xp-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--a1) 70%, #fff 10%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 0 0 1px color-mix(in srgb, var(--a1) 35%, transparent),
+      0 28px 50px -28px color-mix(in srgb, var(--a1) 80%, transparent);
+  }
+
+  .xp-card:hover::after {
+    opacity: 1;
+  }
+
+  .xp-card:hover .xp-card__visual {
+    transform: scale(1.06);
+  }
+
+  .xp-card:hover .xp-card__arrow {
+    transform: translateX(4px);
+    border-color: transparent;
+    background: var(--violet-500);
+    color: #fff;
+  }
+}
+
+/* Tablet and large phones: two columns, slightly squarer cards */
+@media (max-width: 1099px) {
+  .xp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xp-card {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Narrow phones: one column; squarer crop keeps the subject while leaving room for text */
+@media (max-width: 479px) {
+  .xp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xp-card {
+    aspect-ratio: 1 / 1;
+  }
+}

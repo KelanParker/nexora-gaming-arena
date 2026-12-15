@@ -1,0 +1,116 @@
+.infobar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0.6rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgb(26 11 56 / 0.55), rgb(10 5 22 / 0.7));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 0 40px -18px rgb(166 61 255 / 0.6);
+}
+
+/* Neon underline that fades out at both ends */
+.infobar::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet-300), transparent);
+  box-shadow: 0 0 12px var(--violet-400);
+}
+
+.infobar__item {
+  display: flex;
+  min-width: 0;
+}
+
+.infobar__item + .infobar__item {
+  border-left: 1px solid var(--line);
+}
+
+/* Each cell's content is either a link or a static block; both lay out the same. */
+.infobar__link,
+.infobar__static {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1.25rem;
+}
+
+.infobar__link {
+  border-radius: var(--radius);
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.infobar__link:hover {
+  background: rgb(139 44 245 / 0.12);
+}
+
+.infobar__link:hover .infobar__value {
+  color: #fff;
+}
+
+.infobar__icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--violet-300);
+  filter: drop-shadow(0 0 8px rgb(166 61 255 / 0.7));
+}
+
+.infobar__text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.infobar__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.infobar__value {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: color 0.3s var(--ease-out);
+}
+
+.infobar__value--handle {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1099px) {
+  .infobar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .infobar__item:nth-child(3) {
+    border-left: 0;
+  }
+
+  .infobar__item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 599px) {
+  .infobar {
+    grid-template-columns: 1fr;
+  }
+
+  .infobar__item + .infobar__item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

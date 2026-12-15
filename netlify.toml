@@ -1,0 +1,9 @@
+# Netlify build settings, taken from package.json ("npm run build") and Vite's default output folder (dist/).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 needs Node 20.19+ or 22.12+.
+  NODE_VERSION = "22"
+  # Optional: set SITE_URL in the Netlify UI once the final domain is known (see .env.example).

@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #07050f;
+  --bg-raised: #0e0822;
+  --surface: rgb(20 10 44 / 0.62);
+  --surface-strong: rgb(24 11 52 / 0.82);
+
+  /* Neon */
+  --violet-600: #7a1ff0;
+  --violet-500: #8b2cf5;
+  --violet-400: #a63dff;
+  --violet-300: #c58cff;
+  --magenta: #d24dff;
+  --cyan: #3ad6ff;
+
+  /* Text */
+  --text: #f5f1ff;
+  --text-muted: #bcadda;
+  --text-dim: #8d7fae;
+
+  /* Lines and glow */
+  --line: rgb(166 61 255 / 0.28);
+  --line-strong: rgb(190 112 255 / 0.62);
+  --line-soft: rgb(255 255 255 / 0.07);
+  --glow: 0 0 22px -4px rgb(166 61 255 / 0.6);
+
+  /* Headline fills (used with background-clip: text) */
+  --grad-chrome: linear-gradient(176deg, #ffffff 0%, #efeaf9 30%, #9c93b8 49%, #6f6690 52%, #e8e3f5 70%, #c3bad9 100%);
+  --grad-violet: linear-gradient(180deg, #f6ebff 0%, #c98bff 38%, #9a3cff 68%, #e05cff 100%);
+
+  /* Type */
+  --font-display: 'Saira Variable', 'Saira', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Space and shape (8px rhythm) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --container: 1440px;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --header-h: 76px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

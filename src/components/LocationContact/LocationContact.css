@@ -1,0 +1,395 @@
+.loc {
+  --loc-pad: clamp(4.5rem, 9vw, 8rem);
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--loc-pad);
+  overflow: hidden;
+}
+
+.loc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40% 45% at 8% 25%, rgb(139 44 245 / 0.13), transparent 70%),
+    radial-gradient(45% 50% at 80% 55%, rgb(210 77 255 / 0.1), transparent 70%);
+}
+
+/*
+ * Neon line entering from the left edge and running down into the section, ending just above the
+ * content: in two columns it points at the gap before the map, stacked it ends over the eyebrow.
+ * The box spans start → end; "to top right" puts the gradient's 50% line exactly on its
+ * top-left → bottom-right diagonal at any width/height, so the angle adapts to the viewport.
+ * Its bottom stays 28px inside the top padding, so it never touches the heading, contacts or map.
+ */
+.loc::after {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  z-index: -1;
+  width: 40%;
+  height: calc(var(--loc-pad) - 0.75rem - 28px);
+  background: linear-gradient(to top right, transparent calc(50% - 1px), rgb(210 77 255 / 0.7) 50%, transparent calc(50% + 1px));
+  filter: drop-shadow(0 0 4px rgb(166 61 255 / 0.7));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 62%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 62%, transparent);
+  pointer-events: none;
+}
+
+.loc__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+/* Copy */
+.loc__lead {
+  margin-top: 1.25rem;
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.loc-contact {
+  display: grid;
+  gap: 0.5rem;
+  margin: clamp(1.5rem, 2.5vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-contact__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loc-contact__link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: -0.4rem;
+  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.35s var(--ease-out);
+}
+
+.loc-contact__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgb(40 18 82 / 0.55), rgb(14 6 32 / 0.8));
+  color: var(--violet-300);
+  transition:
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+.loc-contact__text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.loc-contact__label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.loc-contact__value {
+  font-style: normal;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  transition: color 0.35s var(--ease-out);
+}
+
+.loc-contact__link:hover {
+  background-color: rgb(139 44 245 / 0.08);
+}
+
+.loc-contact__link:hover .loc-contact__icon,
+.loc-contact__link:focus-visible .loc-contact__icon {
+  border-color: var(--violet-300);
+  box-shadow: 0 0 18px -6px rgb(166 61 255 / 0.8);
+  color: #fff;
+}
+
+.loc-contact__link:hover .loc-contact__value {
+  color: var(--violet-300);
+}
+
+.loc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/*
+ * Map visual. The illustration is 970 × 600 with a painted frame on its left/top edges,
+ * so the panel shows a crop (--cx/--cy = crop origin, --cw/--ch = crop size, in image px).
+ * The few px left outside the crop give the pointer drift room without exposing an edge.
+ */
+.loc-visual {
+  --cx: 46;
+  --cy: 30;
+  --cw: 916;
+  --ch: 564;
+  position: relative;
+}
+
+.loc-map {
+  position: relative;
+  aspect-ratio: var(--cw) / var(--ch);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: #0b0716;
+  box-shadow:
+    0 0 0 1px rgb(139 44 245 / 0.12),
+    0 0 40px -12px rgb(139 44 245 / 0.55);
+  transition:
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.loc-map__layer {
+  position: absolute;
+  left: calc(var(--cx) / var(--cw) * -100%);
+  top: calc(var(--cy) / var(--ch) * -100%);
+  width: calc(970 / var(--cw) * 100%);
+  height: calc(600 / var(--ch) * 100%);
+  transform: translate3d(calc(var(--drift-x, 0) * -10px), calc(var(--drift-y, 0) * -8px), 0);
+  transition: transform 0.9s var(--ease-out);
+}
+
+.loc-map__img,
+.loc-map__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loc-map__overlay {
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Marker: soft breathing glow plus two staggered rings */
+.loc-map__glow,
+.loc-map__ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.loc-map__glow {
+  opacity: 0.6;
+  animation: loc-glow 3.2s ease-in-out infinite paused;
+}
+
+.loc-map__ring {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-width: 2.5;
+  opacity: 0;
+  animation: loc-ring 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite paused;
+}
+
+.loc-map__ring--late {
+  animation-delay: 1.6s;
+}
+
+/* A short light travelling down the highlighted route (path length normalised to 100) */
+.loc-map__route,
+.loc-map__route-halo {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 14 200;
+  animation: loc-route 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite paused;
+}
+
+.loc-map__route {
+  stroke: #fff;
+  stroke-width: 4;
+  opacity: 0.85;
+}
+
+.loc-map__route-halo {
+  stroke: var(--magenta);
+  stroke-width: 14;
+  opacity: 0.35;
+}
+
+.loc.is-live .loc-map__glow,
+.loc.is-live .loc-map__ring,
+.loc.is-live .loc-map__route,
+.loc.is-live .loc-map__route-halo {
+  animation-play-state: running;
+}
+
+@keyframes loc-glow {
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes loc-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes loc-route {
+  from {
+    stroke-dashoffset: 14;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/*
+ * Storefront card: sits exactly over the storefront painted into the map (image px 583–956 × 231–585),
+ * so the live card replaces it; a soft dark halo covers the painted edges while the map drifts.
+ */
+.loc-shop {
+  position: absolute;
+  left: calc((583 - var(--cx)) / var(--cw) * 100%);
+  top: calc((231 - var(--cy)) / var(--ch) * 100%);
+  width: calc(373 / var(--cw) * 100%);
+  height: calc(354 / var(--ch) * 100%);
+  margin: 0;
+}
+
+.loc-shop__card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: #0b0716;
+  box-shadow:
+    0 0 10px 6px rgb(11 7 22 / 0.9),
+    0 24px 50px -20px rgb(0 0 0 / 0.8);
+  transform: perspective(900px) rotateX(calc(var(--tilt-y, 0) * -8deg)) rotateY(calc(var(--tilt-x, 0) * 10deg));
+  transition:
+    transform 0.7s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+/* The supplied square has a sliver of painted frame on its top/left: anchor bottom-right and crop it off */
+.loc-shop__img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 106%;
+  height: 104%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 100% 30%;
+  transition: transform 0.8s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .loc-visual:hover .loc-map {
+    border-color: var(--violet-300);
+    box-shadow:
+      0 0 0 1px rgb(139 44 245 / 0.2),
+      0 0 60px -10px rgb(166 61 255 / 0.7);
+  }
+
+  .loc-shop__card:hover {
+    border-color: var(--violet-300);
+    box-shadow:
+      0 0 10px 6px rgb(11 7 22 / 0.9),
+      0 0 0 1px rgb(197 140 255 / 0.35),
+      0 0 34px 2px rgb(166 61 255 / 0.55);
+  }
+
+  .loc-shop__card:hover .loc-shop__img {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loc-map__glow,
+  .loc-map__ring,
+  .loc-map__route,
+  .loc-map__route-halo {
+    animation: none;
+  }
+
+  .loc-map__ring,
+  .loc-map__route,
+  .loc-map__route-halo {
+    display: none;
+  }
+}
+
+/* Tablet: stack copy above the visual */
+@media (max-width: 1099px) {
+  .loc__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .loc__lead {
+    max-width: 40rem;
+  }
+}
+
+/*
+ * Phones: the side-by-side composition gets too small, so the map crops to its left part
+ * (pin + route, painted storefront out of frame) and the storefront becomes its own card below.
+ */
+@media (max-width: 559px) {
+  .loc-visual {
+    --cw: 520;
+  }
+
+  .loc-shop {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 1rem;
+  }
+
+  .loc-shop__card {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.8);
+  }
+
+  .loc-shop__img {
+    object-position: 100% 22%;
+  }
+
+  .loc__actions {
+    flex-direction: column;
+  }
+
+  .loc__actions .btn {
+    width: 100%;
+  }
+}

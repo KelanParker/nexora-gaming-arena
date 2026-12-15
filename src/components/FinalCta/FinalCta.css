@@ -1,0 +1,155 @@
+.cta {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4rem, 8vw, 6.5rem) clamp(5rem, 9vw, 8rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(50% 55% at 50% 45%, rgb(139 44 245 / 0.14), transparent 70%),
+    radial-gradient(35% 40% at 50% 100%, rgb(210 77 255 / 0.18), transparent 70%);
+}
+
+/* Circuit traces */
+.cta__trace {
+  position: absolute;
+  top: 42%;
+  z-index: -1;
+  width: clamp(12rem, 22vw, 20rem);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--violet-400);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgb(166 61 255 / 0.8));
+  opacity: 0.75;
+}
+
+.cta__trace--left {
+  left: 0;
+}
+
+.cta__trace--right {
+  right: 0;
+  transform: scale(-1, -1);
+}
+
+/* Panel: chamfered outline drawn as a 1px gradient ring between two clipped layers; it fades out downward */
+.cta__panel {
+  --cut: 2.5rem;
+  position: relative;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(3.25rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.cta__panel::before,
+.cta__panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%, 0 var(--cut));
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.cta__panel::before {
+  inset: 0;
+  background: linear-gradient(90deg, rgb(166 61 255 / 0.35), rgb(210 77 255 / 0.85) 50%, rgb(166 61 255 / 0.35));
+}
+
+.cta__panel::after {
+  inset: 1px;
+  background: linear-gradient(180deg, #0c0719, var(--bg) 80%);
+}
+
+/* Logo sits in a notch cut into the top edge */
+.cta__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0.75rem 2rem;
+  background: radial-gradient(closest-side, var(--bg) 62%, transparent);
+  translate: -50% -50%;
+}
+
+.cta__mark {
+  width: 3rem;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgb(166 61 255 / 0.8));
+}
+
+.cta__title {
+  margin-top: 0;
+}
+
+/* One line where it fits, wrapping between the two halves where it doesn't */
+.cta__title > span {
+  display: inline-block;
+  margin-inline: -0.05em;
+}
+
+.cta__lead {
+  margin-top: 1.1rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  color: var(--text-muted);
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+/* Glowing horizon arc leading into the footer */
+.cta__arc {
+  position: absolute;
+  left: 50%;
+  bottom: -3rem;
+  z-index: -1;
+  width: min(86%, 75rem);
+  height: 7.5rem;
+  border-top: 2px solid rgb(210 77 255 / 0.9);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(60% 80% at 50% 0%, rgb(166 61 255 / 0.22), transparent 70%);
+  box-shadow: 0 -6px 24px -8px rgb(210 77 255 / 0.8);
+  translate: -50% 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+
+@media (max-width: 767px) {
+  .cta__trace {
+    display: none;
+  }
+
+  .cta__arc {
+    bottom: -1.5rem;
+    width: 120%;
+    height: 4rem;
+  }
+
+  .cta__panel {
+    --cut: 1.5rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .cta__actions {
+    flex-direction: column;
+  }
+
+  .cta__actions .btn {
+    width: 100%;
+  }
+}
