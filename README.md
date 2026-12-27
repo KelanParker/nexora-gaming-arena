@@ -1,53 +1,49 @@
-# NEXORA Gaming Arena website
+# NEXORA Gaming Arena
 
-The landing page for NEXORA Gaming Arena, 110C/1/1, Thewatta Rd, Ragama, Sri Lanka.
-Grand opening: 19 December 2026, 10:00 AM Sri Lanka time.
+The landing page for NEXORA, a gaming arena in Ragama, Sri Lanka. It counts down to the grand opening, switches itself to "Now Open" at the right minute, and shows what there is to play.
 
-Built with [Vite](https://vite.dev) and React 19, plain CSS and [GSAP](https://gsap.com) for the reveal animations.
-It is a static site: no server, database or API keys.
+![Concept render of the arena](public/images/og-nexora-1200x630.jpg)
 
-## Requirements
+| | |
+|---|---|
+| Portfolio demo with booking | https://nexora-staging-demo.netlify.app |
+| Case study | https://kelanparker.dev/work/nexora-gaming-arena/ |
 
-- Node.js 20.19+ or 22.12+ (what Vite 8 supports) and npm.
+This repo holds the landing page only. The booking system and admin panel live in a private repo.
 
-## Commands
+## Features
 
-```bash
-npm install          # install dependencies
-npm run dev          # local development server (http://localhost:5173)
-npm run lint         # oxlint
-npm test             # countdown and opening-phase tests (node --test)
-npm run build        # production build into dist/
-npm run preview      # serve dist/ locally to check the build
+- **A countdown that knows the time in Sri Lanka**, wherever the visitor is. The page changes from "Grand Opening" to "Now Open" live, without a reload.
+- **Four experiences**: PS5 multiplayer, high-end PCs, a racing simulator and VR.
+- **One file for the facts**: address, phone, opening time and page titles all come from `src/config/business.js`.
+- **No server**: no database, logins or API keys.
+
+## Built with
+
+| | |
+|---|---|
+| Site | [React 19](https://react.dev), [Vite 8](https://vite.dev), plain CSS |
+| Motion | [GSAP](https://gsap.com) |
+| Hosting | [Netlify](https://netlify.com) |
+
+## Run it locally
+
+You need Node.js 20.19+ or 22.12+.
+
+```
+npm install
+npm run dev      # http://localhost:5173
+npm test         # countdown and opening tests
+npm run build    # finished site in dist/
 ```
 
-## Configuration
+Set `SITE_URL` to the public address when you build for the web. It switches on the link preview, canonical address and sitemap.
 
-- **Business details** (opening date and time, address, phone, Instagram, page title and description for each opening phase):
-  `src/config/business.js`. Change facts there only; components and the build read them from that file.
-- **Section content and images:** `src/config/site.js`.
-- **Production address:** set `SITE_URL` when building (see `.env.example`). It enables the canonical URL,
-  `og:url`, `og:image`, `twitter:image` and `sitemap.xml`. Without it the build leaves those out rather than publish a guessed URL.
+## Good to know
 
-## Grand opening behaviour
+- The title and description are fixed when the site is built, so rebuild after the opening date.
+- The room and equipment pictures are concept renders, not photographs of the venue.
 
-The page follows Sri Lanka time (Asia/Colombo), whatever the visitor's own time zone is:
+## Credits
 
-| When (Sri Lanka time) | Hero | Countdown | Tab title |
-|---|---|---|---|
-| Before 19 December 2026 | "Grand Opening on 19th December" | "Grand opening in" | Grand Opening 19 December 2026 |
-| 19 December, 00:00 to 09:59 | Same headline, "Opening today at 10:00 AM" | "Doors open in" | Opening Today at 10:00 AM |
-| From 10:00 AM on 19 December | "Now Open in Ragama" | Replaced by "The arena is live" | Now Open |
-
-The page switches live, without a reload. The title and description in the built `index.html` reflect the
-phase at build time, so **rebuild and redeploy after the opening** so that search engines and link previews
-that do not run JavaScript show "Now Open".
-
-## Images
-
-The hero, experience and arena images are concept renders, not photographs of the venue.
-See `src/assets/hero/README.md` and `src/assets/experiences/README.md` for sizes and how to replace them.
-
-## Deployment
-
-Deploy the contents of `dist/` to any static host. Set `SITE_URL` in the host's build settings.
+Built by Kelan Parker for NEXORA Gaming Arena. The name, logo and images belong to NEXORA. To report a security problem, see [SECURITY.md](SECURITY.md).
